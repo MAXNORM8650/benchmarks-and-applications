@@ -98,13 +98,19 @@ def _from_pi_config(name: str):
     provider, _, model_id = name.partition("/")
     providers = json.loads(path.read_text()).get("providers", {})
     if provider not in providers:
-        raise ValueError(f"pi provider {provider!r} not in {path}; have {sorted(providers)}")
+        raise ValueError(
+            f"pi provider {provider!r} not in {path}; have {sorted(providers)}"
+        )
     p = providers[provider]
     if p.get("api") not in (None, "openai-completions"):
-        raise ValueError(f"pi provider {provider!r} uses api {p.get('api')!r}; only openai-completions is supported")
+        raise ValueError(
+            f"pi provider {provider!r} uses api {p.get('api')!r}; only openai-completions is supported"
+        )
     ids = [m.get("id") for m in p.get("models", [])]
     if model_id not in ids:
-        raise ValueError(f"model {model_id!r} not under pi provider {provider!r}; have {ids}")
+        raise ValueError(
+            f"model {model_id!r} not under pi provider {provider!r}; have {ids}"
+        )
     return f"openai/{model_id}", p.get("baseUrl"), p.get("apiKey")
 
 

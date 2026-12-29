@@ -552,7 +552,11 @@ class CamelJudgeAgent:
                         # The tree shown to the locator starts with the workspace's own
                         # folder name ("ws/"), so it often answers "ws/answer.md".
                         parts = Path(f).parts
-                        if not full_path.exists() and len(parts) > 1 and parts[0] == self.workspace.name:
+                        if (
+                            not full_path.exists()
+                            and len(parts) > 1
+                            and parts[0] == self.workspace.name
+                        ):
                             full_path = self.workspace.joinpath(*parts[1:])
 
                     if full_path.exists():
